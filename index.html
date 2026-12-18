@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoliqMakon — Xasanov Badriddin</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #0f766e);
+      color: #fff;
+      padding: 40px 20px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; color: #e2e8f0; }
+    nav {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;
+    }
+    nav a {
+      color: #fff; text-decoration: none; font-size: 0.92rem;
+      padding: 6px 12px; border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+    }
+    main { padding: 28px 20px 60px; display: grid; gap: 24px; }
+    section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    h2 { margin: 0 0 14px; font-size: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      background: #fafcff;
+    }
+    .tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      background: var(--accent-soft); color: var(--accent);
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+    }
+    details {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 10px; background: #fff;
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    .chat-box {
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      background: #fff;
+    }
+    .chat-log {
+      height: 280px; overflow-y: auto; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px; background: #f8fafc;
+    }
+    .msg {
+      max-width: 82%; padding: 10px 13px; border-radius: 12px; font-size: 0.94rem;
+    }
+    .msg.bot { background: #e2e8f0; align-self: flex-start; }
+    .msg.user { background: var(--accent); color: #fff; align-self: flex-end; }
+    .chat-form {
+      display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--border);
+    }
+    .chat-form input {
+      flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .chat-form button {
+      background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+      padding: 10px 16px; font-weight: 600; cursor: pointer;
+    }
+    .note { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>SoliqMakon — Soliq Ma’lumotlari va Yangiliklar</h1>
+      <p>Muallif: Xasanov Badriddin — soliq yangiliklari, ma’lumotlar, savol-javob va yordamchi bot</p>
+      <nav>
+        <a href="#news">Yangiliklar</a>
+        <a href="#info">Asosiy ma’lumotlar</a>
+        <a href="#faq">Savol-javob</a>
+        <a href="#bot">AI Chat-bot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="news">
+      <h2>Soliq yangiliklari</h2>
+      <div class="grid" id="news-list"></div>
+    </section>
+
+    <section id="info">
+      <h2>Soliq haqida qisqa ma’lumotlar</h2>
+      <div class="grid" id="info-list"></div>
+    </section>
+
+    <section id="faq">
+      <h2>Koʻp beriladigan savollar (FAQ)</h2>
+      <div id="faq-list"></div>
+    </section>
+
+    <section id="bot">
+      <h2>Soliq yordamchi chat-bot</h2>
+      <div class="chat-box">
+        <div class="chat-log" id="chat-log"></div>
+        <form class="chat-form" id="chat-form">
+          <input id="chat-input" type="text" placeholder="Masalan: QQS nima? Yoki soliq hisoboti..." required />
+          <button type="submit">Yuborish</button>
+        </form>
+      </div>
+      <p class="note">
+        Eslatma: Hozirgi bot lokal savol-javob bazasida ishlaydi. Haqiqiy AI javoblari uchun keyinchalik backend API ulanadi.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const newsData = [
+      { tag: "Yangilik", title: "Elektron hisobotlar nazorati", text: "Shaxsiy kabinetdagi bildirishnomalar va muddatlarni muntazam tekshirish tartibi haqida qayd." },
+      { tag: "Tahlil", title: "Kichik biznes uchun soliq solish", text: "Aylanmadan olinadigan soliq va umumiy tartib oʻrtasidagi farqlarni solishtirish eslatmasi." },
+      { tag: "Oʻquv", title: "Soliq savodxonligi darsligi", text: "Talabalar uchun soliq turlari va bazaviy tushunchalar boʻyicha konspekt yangilandi." }
+    ];
+
+    const infoData = [
+      { tag: "Asosiy", title: "Toʻgʻri va egri soliqlar", text: "Daromad/mulkka solinadigan toʻgʻridan-toʻgʻri hamda iste’molga qoʻshiladigan egri soliqlar (masalan, QQS)." },
+      { tag: "Kabinet", title: "Soliq toʻlovchining kabineti", text: "Hisobot topshirish, hisob-kitoblarni koʻrish va murojaat yuborish uchun yagona raqamli oyna." },
+      { tag: "Intizom", title: "Muddat va hujjatlar", text: "Birlamchi hujjatlarning toʻgʻriligi va hisobot muddatlariga rioya qilish jarimalarning oldini oladi." }
+    ];
+
+    const faqData = [
+      { q: "Soliq yangiliklarini qayerdan tekshirish kerak?", a: "Rasmiy soliq organlari portalidagi e’lonlar va qonunchilik bazasidagi oʻzgartirishlar asosida tekshiriladi." },
+      { q: "Saytga yangi maqola qanday qoʻshiladi?", a: "index.html ichidagi newsData yoki infoData massiviga yangi obyekt qoʻshib, faylni saqlash kifoya." },
+      { q: "Chat-bot yuridik maslahat beradimi?", a: "Yoʻq, bu oʻquv-axborot yordamchisi; aniq holat boʻyicha rasmiy hujjat yoki mutaxassisga murojaat qiling." }
+    ];
+
+    const botRules = [
+      { keys: ["qqs", "qoʻshilgan qiymat", "qoshilgan qiymat"], reply: "QQS — tovar va xizmatlar qiymatiga qoʻshiladigan egri soliq. Aniq stavka va istisnolar amaldagi qonunchilik bilan belgilanadi." },
+      { keys: ["hisobot", "muddat", "topshirish"], reply: "Hisobot muddati soliq turiga va rejimga qarab farq qiladi. Shaxsiy kabinetdagi taqvimni tekshirish eng ishonchli yoʻl." },
+      { keys: ["yangilik", "oʻzgarish", "ozgarish"], reply: "Yuqoridagi 'Soliq yangiliklari' boʻlimida oxirgi qaydlar jamlangan; rasmiy manba bilan solishtirib boring." }
+    ];
+
+    document.getElementById("news-list").innerHTML = newsData.map(n =>
+      `<article class="item"><span class="tag">${n.tag}</span><h3>${n.title}</h3><p>${n.text}</p></article>`
+    ).join("");
+
+    document.getElementById("info-list").innerHTML = infoData.map(i =>
+      `<article class="item"><span class="tag">${i.tag}</span><h3>${i.title}</h3><p>${i.text}</p></article>`
+    ).join("");
+
+    document.getElementById("faq-list").innerHTML = faqData.map(f =>
+      `<details><summary>${f.q}</summary><p>${f.a}</p></details>`
+    ).join("");
+
+    const chatLog = document.getElementById("chat-log");
+    function addMsg(text, who) {
+      const div = document.createElement("div");
+      div.className = `msg ${who}`;
+      div.textContent = text;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    addMsg("Assalomu alaykum! Soliq mavzusida savol bering (masalan: QQS, hisobot, yangiliklar).", "bot");
+
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const q = input.value.trim();
+      if (!q) return;
+      addMsg(q, "user");
+      input.value = "";
+
+      const ql = q.toLowerCase();
+      const hit = botRules.find(r => r.keys.some(k => ql.includes(k)));
+      const reply = hit
+        ? hit.reply
+        : "Bu savol boʻyicha tayyor bazada aniq javob topilmadi. Kalit soʻz bilan soʻrang yoki rasmiy soliq manbasini tekshiring.";
+
+      setTimeout(() => addMsg(reply, "bot"), 200);
+    });
+  </script>
+</body>
+        </html>
+        
